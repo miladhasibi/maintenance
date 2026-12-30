@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 275" fill="none"
+     stroke="#20232b" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+  <ellipse cx="205" cy="254" rx="163" ry="9" fill="#e8e4da" stroke="none"/>
+  <path d="M35 253h15m13 0h271m14 0h8" stroke-width="4"/>
+
+  <!-- Power cord -->
+  <path d="M119 211C86 211 112 253 70 253Q39 253 50 213" stroke-width="9"/>
+  <g transform="translate(50 216) rotate(-24)">
+    <path d="M-8-28v-17m16 17v-17" stroke-width="6"/>
+    <path d="M-7 3v-11H7V3z" fill="#e6e6df"/>
+    <path d="M-17-30h34v10Q17-4 0-4t-17-16z" fill="#ffcb38"/>
+    <rect x="-21" y="-37" width="42" height="10" rx="5" fill="#ffdc5b"/>
+  </g>
+
+  <!-- Computer case and display -->
+  <rect x="124" y="223" width="151" height="30" rx="10" fill="#c2c6ca"/>
+  <rect x="124" y="223" width="129" height="30" rx="10" fill="#f5f3e9"/>
+  <rect x="116" y="82" width="177" height="153" rx="23" fill="#c2c6ca"/>
+  <path d="M282 162v20m0 9v4" stroke-width="4"/>
+  <rect x="102" y="82" width="173" height="153" rx="22" fill="#fffdf4"/>
+  <path d="M105 117V96l167-9v18z" fill="#deddd6" stroke="none"/>
+  <rect x="119" y="114" width="139" height="86" rx="20" fill="#303641"/>
+  <path d="M124 134q0-15 15-15h99q14 0 15 14-5-6-16-6h-96q-17 0-17 17z"
+        fill="#20232b" stroke="none"/>
+  <path d="M126 217h31" stroke-width="6"/>
+  <circle cx="245" cy="217" r="5" fill="#ffcb38" stroke-width="3.5"/>
+  <g stroke="#fffdf4">
+    <path d="M163 147v12m51-12v12" stroke-width="10"/>
+    <path d="M178 169q10.5 13 21 0" stroke-width="5.5"/>
+  </g>
+  <path d="M144 168h7m75 0h7" stroke="#ffac89" stroke-width="6"/>
+
+  <!-- Hard hat -->
+  <g transform="rotate(-5 196 95)">
+    <path d="M102 94Q106 20 196 20t94 74z" fill="#ffcf36"/>
+    <path d="M242 30q40 13 45 59h-25q1-36-20-59" fill="#ffac18" stroke="none"/>
+    <path d="M181 69l-6-45q-1-11 10-11h22q11 0 10 11l-6 45" fill="#ffdb53"/>
+    <path d="M126 61q7-13 22-19m-27 31 1-2m64-46h11" stroke="#fff2a4" stroke-width="7"/>
+    <path d="M91 92q3-6 14-6h179q18 0 21 10 2 10-11 10H99q-14 0-8-14z" fill="#ffca2e"/>
+    <path d="M191 96h96" stroke="#ffad16" stroke-width="7"/>
+    <path d="M107 95h29" stroke="#fff2a4" stroke-width="5"/>
+  </g>
+
+  <!-- Spanner -->
+  <g transform="translate(267 235) rotate(34)">
+    <path d="M-17-2l5-90c-26-12-24-44-3-55v26l15 9 15-9v-26c21 11 23 43-3 55l5 90
+      C19 22-19 22-17-2z" fill="#d5dbe1"/>
+    <path d="M22-131Q27-110 7-97L10-14M-8-4l4-80" stroke="#abb6c2" stroke-width="6"/>
+    <path d="M-21-133q-4 18 9 27m8 19-3 62" stroke="#fff" stroke-width="5"/>
+    <circle r="6.5" fill="#fffdf4" stroke-width="4"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M56 86q3 17 17 19-14 2-17 19-3-17-17-19 14-2 17-19z
+           M310 28q2 13 13 15-11 2-13 15-2-13-13-15 11-2 13-15z"
+        fill="#ffcf36" stroke-width="3.5"/>
+  <path d="M76 52v14m-7-7h14m281 124v14m-7-7h14" stroke-width="4"/>
+  <path d="M349 92l5-15m9 24 15-14m-4 27 15-3" stroke-width="5"/>
+</svg>
