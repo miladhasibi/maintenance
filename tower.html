@@ -1,0 +1,259 @@
+<style>
+  .action, .stat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #tower {
+    --bar: 65px;
+    position: relative;
+    flex: none;
+    width: min(39vw, 414px, max(340px, 66svh));
+    border: 3px solid;
+    border-radius: 28px;
+    overflow: hidden;
+    color: inherit;
+    background: #ffcc36;
+    box-shadow: 0 5px #20232b;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #tower > * { pointer-events: none; }
+  #scene { display: block; width: 100%; background: #a7e1fa; }
+
+  .stat {
+    position: absolute;
+    top: 12px;
+    padding: 4px 11px;
+    background: #fffdf5;
+    border: 2px solid;
+    border-radius: 14px;
+    box-shadow: 0 2px #20232b;
+    font-size: .875rem;
+    gap: 6px;
+  }
+
+  .stat b { font-size: 1.125rem; line-height: 1.45; }
+  .score { right: 12px; }
+  .best { left: 12px; }
+
+  .action {
+    display: flex;
+    box-sizing: border-box;
+    height: var(--bar);
+    border-top: 3px solid;
+    box-shadow: inset 0 -5px #f0a925;
+    font-size: 1.125rem;
+    font-weight: 850;
+    padding-bottom: 4px;
+  }
+
+  #tower kbd {
+    font: 700 .8125rem/1.6 system-ui, sans-serif;
+    border: 2px solid;
+    border-radius: 7px;
+    background: #fff6d9;
+    padding: 0 8px;
+    box-shadow: 0 2px;
+    margin-right: 5px;
+  }
+
+  @media (hover: hover) {
+    #tower:hover .action { background: #ffda56; }
+  }
+  @media (pointer: coarse), (max-height: 540px) { #tower kbd { display: none; } }
+  #tower:active .action { background: #ffbe26; box-shadow: inset 0 3px #f0a925; }
+
+  .result {
+    position: absolute;
+    inset: 0 0 var(--bar);
+    background: #16223866;
+    display: grid;
+    place-items: center;
+  }
+
+  .result strong {
+    display: inline-block;
+    padding: 18px 36px;
+    background: #fffdf5;
+    border: 3px solid;
+    border-radius: 22px;
+    box-shadow: 0 4px #20232b;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+  .result small { display: block; font-size: 1rem; font-weight: 650; }
+  #tower:not(.over) .again, #tower.over .drop { display: none; }
+
+  @media (max-width: 800px) {
+    #tower { width: min(92vw, 390px, max(285px, 46svh)); }
+  }
+
+  @media (max-width: 800px) and (max-height: 750px) {
+    #tower { width: min(92vw, max(250px, 53svh), 364px); }
+  }
+
+  @media (max-height: 570px) {
+    #tower { --bar: 50px; border-radius: 20px; }
+    .action { font-size: 1rem; }
+    .stat { top: 8px; gap: 4px; padding: 2px 7px; font-size: .75rem; }
+    .stat svg { width: 17px; }
+    .stat b { font-size: .95rem; }
+    .score { right: 8px; }
+    .best { left: 8px; }
+    .result strong { padding: 12px 20px; font-size: 1.25rem; }
+  }
+
+  @media (min-width: 540px) and (max-height: 570px) {
+    #tower { width: clamp(212px, min(42vw, 87svh - 68px), 400px); }
+  }
+</style>
+
+<button id="tower" type="button" hidden aria-label="برج‌ساز، رها کردن بلوک" aria-keyshortcuts="Space">
+  <svg id="scene" viewBox="0 0 400 460" aria-hidden="true">
+    <defs>
+      <linearGradient id="day" x2="0" y2="1">
+        <stop stop-color="#74ccfc"/>
+        <stop offset=".66" stop-color="#d3f3ff"/>
+        <stop offset="1" stop-color="#fff3cc"/>
+      </linearGradient>
+      <pattern id="lights" width="15" height="20" patternUnits="userSpaceOnUse">
+        <rect width="7" height="11" rx="1.5" fill="#dcf5ff"/>
+      </pattern>
+      <path id="cloud" d="M0 0a19 19 0 0 1 19-19 32 32 0 0 1 61-10 22 22 0 0 1 31 17Q125-13 125 0Z"/>
+      <g id="tree" stroke="#335362" stroke-width="2.6" stroke-linecap="round">
+        <path d="M-24-18a26 26 0 0 1 5-34 20 20 0 0 1 38 0 26 26 0 1 1-43 34" fill="#73c787"/>
+        <path d="M-23-23a26 26 0 0 1 4-29 19 19 0 0 1 27-12q14 47-31 41" fill="#b8df75" stroke="none"/>
+        <path d="M0-43V0m-11-33 11 9 10-12"/>
+      </g>
+      <g id="cone" stroke="#20232b" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M-10 0-3-26q3-4 6 0L10 0" fill="#ff7950"/>
+        <path d="M-4-17h8l1.6 6H-5.6" fill="#fff" stroke="none"/>
+        <rect x="-14" y="-4" width="28" height="6" rx="2" fill="#ff965c"/>
+      </g>
+      <g id="window" stroke="#20232b" stroke-width="2.4" stroke-linejoin="round">
+        <rect width="24" height="28" rx="4" fill="#4585a8"/>
+        <path d="M1.3 8h21.4v16q0 2.7-3 2.7H4q-2.7 0-2.7-3Z" fill="#88d6ed" stroke="none"/>
+        <path d="M2 19 13 8h6L2 25Zm7 7L22 13v3L12 26Z" fill="#dbf7fb" stroke="none"/>
+        <path d="M1 7h22"/>
+        <rect x="-3" y="26" width="30" height="5.5" rx="2" fill="#fff6dd"/>
+      </g>
+      <!-- One module. The game crops the facade and outlines its remaining edges. -->
+      <g id="floor">
+        <path d="M0 0h160v50H0z" fill="currentColor"/>
+        <path d="M0 5h160v7H0zm0 40h160v10H0z" fill="#b44320" opacity=".24"/>
+        <path d="M0 1h160v6H0z" stroke="#20232b" stroke-width="2" fill="#fff3cf"/>
+        <path d="M4 18h5m24 20h6m17-24h6m33 24h6m17-20h7m25 19h4" stroke="#fff3cf" opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <use href="#window" x="11" y="13"/>
+        <use href="#window" x="49" y="13"/>
+        <use href="#window" x="87" y="13"/>
+        <use href="#window" x="125" y="13"/>
+      </g>
+    </defs>
+    <g id="sky">
+      <path fill="url(#day)" d="M0 0h400v460H0z"/>
+      <circle cx="71" cy="105" r="38" fill="#fffad2" opacity=".36"/>
+      <circle cx="71" cy="105" r="27" fill="#ffdb58" stroke="#fff4ac" stroke-width="4"/>
+      <g fill="#fff">
+        <use href="#cloud" x="-33" y="150"/>
+        <use href="#cloud" x="312" y="115"/>
+        <use href="#cloud" transform="translate(282 221) scale(.72)" opacity=".85"/>
+        <use href="#cloud" transform="translate(-42 286) scale(1.23)" opacity=".8"/>
+        <use href="#cloud" transform="translate(315 321) scale(1.4)" opacity=".8"/>
+        <path d="M16 160h41m10 0h7m244-36h39m8 0h9m-72 105h23M67 294h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M257 88q6-1 10 5 3-7 10-8m-4-12q4 0 7 4 2-6 8-6M73 229q7-1 10 6 3-7 9-8m-34-10q5 0 8 4 2-6 8-6"
+            fill="none" stroke="#4e819c" stroke-linecap="round" stroke-width="2.6"/>
+    </g>
+    <g id="city">
+      <path d="M0 460V289h37v39h21v-49h9v-13h16v13h8v34h26v-17h32v-29h30v32h37v-18h33v28h32v-33h8v-14h9v-21h3v21h9v14h8v35h18v-20h34v30h30v139Z" fill="#add9ed"/>
+      <path d="M0 460V322h26v35h19v-48h45v37h22v-20h25v46h122v-40h38v25h23v-56h29v36h18v-57h33v180Z" fill="#87b9d6"/>
+      <path d="M1 327h20v60H1zm50-10h33v59H51zm67 14h15v47h-15zm148 6h26v47h-26zm59-30h18v61h-18zm48-20h25v58h-25z" fill="url(#lights)" opacity=".75"/>
+      <path d="M0 460v-92h58v-14h36v21h74v-15h90v8h44v-17h42v13h56v96Z" fill="#6d9bb7"/>
+    </g>
+    <g id="building">
+      <g id="street" stroke-linejoin="round">
+        <use href="#tree" x="18" y="425"/>
+        <use href="#tree" transform="translate(362 425) scale(1.17)"/>
+        <use href="#tree" transform="translate(395 426) scale(.7)"/>
+        <path d="M-5 429v-26q11-9 22 0 12-19 29-9 11-22 33-8 22-5 25 16 14-10 24 4h140q8-19 26-10 12-19 32-6 18-1 20 14 13-9 25 1 18-12 34 2v22Z"
+              fill="#94d26f" stroke="#335362" stroke-width="2.5"/>
+        <path d="M0 415q10-8 21-2 7-11 22-8 12-7 18 6 11-7 20-2 12-5 24 2h178q17-11 27-2 15-11 28 1 19-5 26 6 15-8 36-1v13H0Z" fill="#51af79"/>
+        <g fill="#fff9b1">
+          <circle cx="40" cy="400" r="3"/><circle cx="49" cy="406" r="2.5"/>
+          <circle cx="334" cy="403" r="3"/><circle cx="325" cy="398" r="2.5"/>
+        </g>
+        <path d="M0 426h400v34H0" fill="#6d7c91"/>
+        <path d="M-2 423h404v13H-2Z" fill="#dbdad3" stroke="#20232b" stroke-width="2.6"/>
+        <path d="M0 427h400" stroke="#fff9ed" stroke-width="4"/>
+        <path d="M0 449h400" stroke="#fff8e6" stroke-width="4" stroke-dasharray="28 23"/>
+        <use href="#cone" x="93" y="425"/>
+        <use href="#cone" x="307" y="425"/>
+      </g>
+      <g id="lobby" transform="translate(120 350)" stroke="#20232b" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M1 2h158v72H1Z" fill="#ffb256"/>
+        <path d="M3 3h154v11H3zM3 61h154v11H3z" stroke="none" fill="#f18a41"/>
+        <rect x="-3" width="166" height="9" rx="3" fill="#fff4d7"/>
+        <use href="#window" x="14" y="24"/>
+        <use href="#window" x="122" y="24"/>
+        <path d="M55 73V27h50v46" fill="#3d6c91"/>
+        <path d="M62 70V36h36v34" fill="#83d6ed"/>
+        <path d="m64 48 10-10h5L64 56zm18 4 14-14v8L82 60z" stroke="none" fill="#d0f9fe"/>
+        <path d="M80 36v34m-5-19v6m10-6v6" stroke-linecap="round"/>
+        <path d="M46 27l5-12h58l5 12v2q0 9-13.6 3-6.8 6-13.6 0-6.8 6-13.6 0-6.8 6-13.6 0Q46 38 46 29Z" fill="#ff7055"/>
+        <path d="m59 27 3-10.7h11L73 30q-7 6-13.5 0zm28 0-.5-10.7H98l2.5 13.7q-7 6-13.5 0Z" fill="#fff7e3" stroke="none"/>
+        <path d="M47 27h66" stroke-width="1.8"/>
+        <rect x="-6" y="68" width="172" height="10" rx="3" fill="#fff2d6"/>
+        <path d="M53 72h54l6 8H47Z" fill="#b9c7cf"/>
+      </g>
+      <g id="levels"></g>
+    </g>
+    <path id="guide" stroke="white" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
+    <path id="cable" stroke="#20232b" stroke-width="4"/>
+    <g id="mount" stroke="#20232b" stroke-width="3">
+      <rect x="178" y="-10" width="44" height="30" rx="7" fill="#ffbd2c"/>
+      <circle cx="200" cy="10" r="5" fill="#fff4d7"/>
+    </g>
+    <g id="hoist">
+      <path id="sling" fill="none" stroke="#20232b" stroke-width="3"/>
+      <g id="pulley" stroke="#20232b" stroke-width="3">
+        <circle cy="10" r="7" fill="#d2e3ea"/>
+        <rect x="-21" y="-11" width="42" height="22" rx="5" fill="#ffcb36"/>
+        <path d="m-20 3 9-13h7l-13 20h-3zm12 7L5-10h7L-1 10zm16 0L20-8v10l-5 8z" fill="#20232b" stroke="none"/>
+      </g>
+    </g>
+    <g id="block"></g>
+    <g id="debris"></g>
+    <text id="points" text-anchor="middle" direction="ltr" font-size="29" font-weight="900"
+          stroke="#20232b" stroke-width="5" fill="#ffdc52" paint-order="stroke"></text>
+  </svg>
+  <span class="stat score" aria-live="polite">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 2 3.4 6.4 7.1 1.1-5.2 5.1 1.2 7.2-6.5-3.4-6.5 3.4 1.2-7.2-5.2-5.1 7.1-1.1z"
+            fill="#ffcb38" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    امتیاز <b id="score">۰</b>
+  </span>
+  <span class="stat best">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="#ffcb38" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 5H2v2q0 5 6 5m10-7h4v2q0 5-6 5M12 16v4m-4 1h8M6 3h12v6a6 7 0 1 1-12 0Z"/>
+    </svg>
+    رکورد <b id="best">۰</b>
+  </span>
+  <span class="result again" role="status">
+    <strong><span id="message"></span><small id="summary"></small></strong>
+  </span>
+  <span class="action">
+    <svg class="drop" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7.5 6a4.5 4.5 0 1 1 9 0M10 14V6a2 2 0 0 1 4 0v5l5 1.4q2 .6 2 3l-1 5a2 2 0 0 1-2 1.6h-7a4 4 0 0 1-3-1.5l-4.5-6a2 2 0 0 1 3-2.5L10 15"/>
+    </svg>
+    <span class="drop">رها کردن بلوک</span>
+    <span class="again">بازی دوباره</span>
+    <kbd>Space</kbd>
+  </span>
+</button>

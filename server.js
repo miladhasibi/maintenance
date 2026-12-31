@@ -1,11 +1,22 @@
 const http = require('node:http');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
+const { gzipSync } = require('node:zlib');
 
 const port = 4545;
-const page = readFileSync(path.join(__dirname, 'index.html'));
-const font = readFileSync(path.join(__dirname, 'vazirmatn.woff2'));
-const illustration = readFileSync(path.join(__dirname, 'maintenance.svg'));
+
+function load(name, type) {
+  const data = readFileSync(path.join(__dirname, name));
+  return { type, data, gzip: type === 'font/woff2' ? null : gzipSync(data) };
+}
+
+const page = load('index.html', 'text/html; charset=utf-8');
+const assets = new Map([
+  ['/vazirmatn.woff2', load('vazirmatn.woff2', 'font/woff2')],
+  ['/maintenance.svg', load('maintenance.svg', 'image/svg+xml')],
+  ['/tower.js', load('tower.js', 'text/javascript; charset=utf-8')],
+  ['/tower.html', load('tower.html', 'text/html; charset=utf-8')],
+]);
 
 http.createServer((req, res) => {
   const pathname = req.url.split('?')[0];
@@ -21,21 +32,18 @@ http.createServer((req, res) => {
     return res.end("self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));");
   }
 
-  if (pathname === '/vazirmatn.woff2') {
-    res.writeHead(200, { 'Content-Type': 'font/woff2' });
-    return res.end(font);
-  }
-  if (pathname === '/maintenance.svg') {
-    res.writeHead(200, { 'Content-Type': 'image/svg+xml' });
-    return res.end(illustration);
-  }
-
+  const asset = assets.get(pathname);
   // Clear only the browser's HTTP cache on navigation, preserving cookies and app data.
-  if (req.headers['sec-fetch-dest'] === 'document') {
+  if (!asset && req.headers['sec-fetch-dest'] === 'document') {
     res.setHeader('Clear-Site-Data', '"cache"');
   }
-  res.writeHead(503, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(page);
+
+  const { type, data, gzip } = asset || page;
+  const compress = gzip && req.headers['accept-encoding']?.split(/,\s*/).includes('gzip');
+  if (gzip) res.setHeader('Vary', 'Accept-Encoding');
+  if (compress) res.setHeader('Content-Encoding', 'gzip');
+  res.writeHead(asset ? 200 : 503, { 'Content-Type': type });
+  res.end(compress ? gzip : data);
 }).listen(port, () => {
   console.log(`http://localhost:${port}`);
 });

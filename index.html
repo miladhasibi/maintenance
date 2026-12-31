@@ -25,58 +25,113 @@
         text-align: center;
       }
 
-      main { padding: 32px 18px; }
+      main {
+        display: flex;
+        align-items: center;
+        gap: clamp(36px, 7vw, 108px);
+        padding: 28px 18px 34px;
+      }
 
       img {
         display: block;
-        width: min(76vw, 360px);
-        margin: 0 auto 28px;
+        height: auto;
+        width: min(30vw, 346px);
+        margin: 0 auto 26px;
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(1.55rem, 5.9vw, 2.35rem);
+        font-size: clamp(1.55rem, 2.75vw, 2.25rem);
         font-weight: 850;
         line-height: 1.6;
         text-wrap: balance;
       }
 
       p {
-        margin: 8px 0 28px;
+        margin: 8px 0 26px;
         color: #65676d;
-        font-size: clamp(1rem, 3vw, 1.15rem);
+        font-size: 1.125rem;
       }
 
       button {
+        padding: 0;
+        border: 0;
+        font: 650 1rem/1.6 Vazirmatn, Tahoma, sans-serif;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      button:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }
+
+      .retry {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 10px;
         padding: 12px 24px;
-        border: 0;
         border-radius: 14px;
         background: #20232b;
         color: white;
-        font: 600 1rem/1.6 Vazirmatn, Tahoma, sans-serif;
-        cursor: pointer;
       }
 
-      button:hover { background: #383c46; }
-      button:active { transform: translateY(1px); }
-      button:focus-visible { outline: 3px solid #b97500; outline-offset: 4px; }
+      .retry:hover { background: #383c46; }
+      .retry:active { transform: translateY(1px); }
+
+      @media (max-width: 800px) {
+        main { flex-direction: column; gap: 22px; padding: 14px 12px 20px; }
+        img { width: min(43vw, 21svh, 190px); margin-bottom: 10px; }
+        h1 { font-size: clamp(1.18rem, 5.55vw, 1.7rem); }
+        p { font-size: .95rem; margin: 3px 0 12px; }
+        .retry { font-size: .9rem; padding: 8px 18px; border-radius: 12px; }
+      }
+
+      @media (max-width: 800px) and (max-height: 750px) {
+        main { gap: 16px; padding-block: 12px 18px; }
+        .notice { display: grid; grid-template-columns: 25% 1fr; align-items: center; }
+        img { width: 100%; grid-row: 1 / 4; margin: 0; }
+        h1 { font-size: 1rem; }
+        p { font-size: .85rem; margin-bottom: 7px; }
+        .retry { justify-self: center; padding: 6px 14px; }
+      }
+
+      @media (min-width: 540px) and (max-height: 570px) {
+        main { flex-direction: row; gap: 5vw; padding-block: 8px 14px; }
+        .notice { display: block; }
+        img { width: min(28vw, 42svh); margin: 0 auto 12px; }
+        h1 { font-size: clamp(1rem, 3vw, 1.5rem); }
+        p { font-size: .9rem; margin: 4px 0 12px; }
+        .retry { font-size: .9rem; padding: 8px 16px; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <img src="/maintenance.svg" alt="">
-      <h1>در حال تعمیر و به‌روزرسانی هستیم</h1>
-      <p>لطفاً کمی بعد دوباره سر بزنید.</p>
-      <button type="button" onclick="location.reload()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 10a8.25 8.25 0 1 0-.8 6M20 4v6h-6"/>
-        </svg>
-        تلاش دوباره
-      </button>
+      <section class="notice">
+        <img src="/maintenance.svg" width="420" height="275" alt="">
+        <h1>در حال تعمیر و به‌روزرسانی هستیم</h1>
+        <p>لطفاً کمی بعد دوباره سر بزنید.</p>
+        <button class="retry" type="button" onclick="location.reload()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10a8.25 8.25 0 1 0-.8 6M20 4v6h-6"/>
+          </svg>
+          تلاش دوباره
+        </button>
+      </section>
     </main>
+    <script>
+      function loadGame() {
+        if (document.hidden) {
+          document.addEventListener('visibilitychange', loadGame, { once: true });
+          return;
+        }
+        import('/tower.js').catch(error => console.warn('Game unavailable', error));
+      }
+
+      window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        setTimeout(loadGame, 1000);
+      }, { once: true });
+    </script>
   </body>
 </html>
